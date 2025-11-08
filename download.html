@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>下载 - Fal Scanner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: #0a0a0f;
+        }
+        .terminal-font { font-family: 'JetBrains Mono', monospace; }
+        .glow-text {
+            text-shadow: 0 0 20px rgba(0, 212, 170, 0.5);
+        }
+        .download-card {
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.1), rgba(255, 107, 53, 0.1));
+            border: 1px solid rgba(0, 212, 170, 0.2);
+            transition: all 0.3s ease;
+        }
+        .download-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(0, 212, 170, 0.3);
+            border-color: rgba(0, 212, 170, 0.5);
+        }
+        .step-card {
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(55, 65, 81, 0.5);
+            transition: all 0.3s ease;
+        }
+        .step-card:hover {
+            border-color: rgba(0, 212, 170, 0.3);
+            box-shadow: 0 10px 25px rgba(0, 212, 170, 0.1);
+        }
+        .command-line {
+            background: #1a1a2e;
+            border: 1px solid #00d4aa;
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: #00d4aa;
+        }
+        .install-badge {
+            background: linear-gradient(135deg, #00d4aa, #007acc);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .feature-badge {
+            background: rgba(0, 212, 170, 0.2);
+            color: #00d4aa;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.7rem;
+            border: 1px solid rgba(0, 212, 170, 0.3);
+        }
+        .progress-container {
+            background: rgba(55, 65, 81, 0.5);
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .progress-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .progress-step:last-child {
+            margin-bottom: 0;
+        }
+        .step-number {
+            width: 2rem;
+            height: 2rem;
+            background: #00d4aa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        .step-content {
+            flex: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-gray-900/90 backdrop-blur-sm z-50 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-gradient-to-r from-green-400 to-blue-500 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">F</span>
+                    </div>
+                    <span class="text-xl font-bold glow-text">Fal Scanner</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-300 hover:text-green-400 transition-colors">首页</a>
+                    <a href="features.html" class="text-gray-300 hover:text-green-400 transition-colors">功能特性</a>
+                    <a href="download.html" class="text-green-400 font-medium">下载</a>
+                </div>
+                <button class="bg-gradient-to-r from-green-400 to-blue-500 px-6 py-2 rounded-lg font-medium hover:shadow-lg hover:shadow-green-500/25 transition-all">
+                    获取支持
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-12 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-5xl font-bold mb-6">
+                    <span class="glow-text text-green-400">下载</span><span class="text-white">Fal Scanner</span>
+                </h1>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    一键安装 Fast Audit for Loopholes v9.2，立即开始专业的网络安全测试
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="py-16 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">
+                    <span class="text-green-400">一键安装</span><span class="text-white">立即使用</span>
+                </h2>
+                <p class="text-gray-400">智能安装程序，自动完成所有环境配置</p>
+            </div>
+
+            <!-- Single Download Card -->
+            <div class="max-w-2xl mx-auto">
+                <div class="download-card rounded-xl p-8 text-center">
+                    <div class="mb-6">
+                        <div class="flex justify-center items-center space-x-2 mb-4">
+                            <div class="text-4xl">🚀</div>
+                            <span class="install-badge">智能安装程序</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2 text-green-400">Fal Scanner v9.2</h3>
+                        <p class="text-gray-400 mb-4">Fast Audit for Loopholes - 隐形·代理·防火墙绕过漏洞扫描工具</p>
+                        <div class="text-3xl font-bold text-white mb-2">免费</div>
+                        <p class="text-sm text-gray-500">永久免费使用 · 专业安全工具</p>
+                    </div>
+
+                    <!-- Feature Badges -->
+                    <div class="flex flex-wrap justify-center gap-2 mb-6">
+                        <span class="feature-badge">SYN隐形扫描</span>
+                        <span class="feature-badge">代理支持</span>
+                        <span class="feature-badge">防火墙绕过</span>
+                        <span class="feature-badge">漏洞检测</span>
+                    </div>
+                    
+                    <div class="space-y-3 mb-8 text-left">
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
+                            <span class="text-sm text-gray-300">自动下载并安装 Python 3.x</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
+                            <span class="text-sm text-gray-300">安装所有必需的依赖包</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
+                            <span class="text-sm text-gray-300">配置系统环境变量</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
+                            <span class="text-sm text-gray-300">完整的命令行工具</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
+                            <span class="text-sm text-gray-300">支持代理和防火墙绕过</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 mb-6">
+                        <button onclick="downloadFile('FalScanner_Setup.exe')" class="w-full bg-gradient-to-r from-green-400 to-blue-500 px-6 py-4 rounded-lg font-semibold hover:shadow-lg hover:shadow-green-500/25 transition-all transform hover:scale-105 text-lg">
+                            ⬇️ 下载安装程序 (45.8 MB)
+                        </button>
+                    </div>
+                    
+                    <p class="text-xs text-gray-500 mt-2">v9.2 | Windows 7+ | 包含 Python 3.9+ | 专业安全工具</p>
+                </div>
+            </div>
+
+            <!-- Installation Process -->
+            <div class="mt-16 max-w-4xl mx-auto">
+                <h3 class="text-2xl font-bold text-center mb-8">
+                    <span class="text-green-400">安装</span><span class="text-white">过程</span>
+                </h3>
+                
+                <div class="progress-container">
+                    <div class="progress-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4 class="text-lg font-semibold text-white mb-2">下载安装程序</h4>
+                            <p class="text-gray-400 text-sm">下载 FalScanner_Setup.exe 文件，大小约 45.8 MB</p>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4 class="text-lg font-semibold text-white mb-2">运行安装程序</h4>
+                            <p class="text-gray-400 text-sm">双击运行安装程序，跟随向导完成安装</p>
+                            <div class="command-line text-xs mt-2">
+                                <div class="text-green-400">双击: FalScanner_Setup.exe</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4 class="text-lg font-semibold text-white mb-2">自动环境配置</h4>
+                            <p class="text-gray-400 text-sm">安装程序自动检测并安装 Python 环境和所有依赖</p>
+                            <div class="text-sm text-cyan-400 mt-1">✓ 自动安装 Python 3.x</div>
+                            <div class="text-sm text-cyan-400">✓ 安装必需依赖包</div>
+                            <div class="text-sm text-cyan-400">✓ 配置系统路径</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4 class="text-lg font-semibold text-white mb-2">立即使用</h4>
+                            <p class="text-gray-400 text-sm">安装完成后，即可在命令行中使用 fal 命令</p>
+                            <div class="command-line text-xs mt-2">
+                                <div class="text-green-400">fal --help</div>
+                                <div class="text-gray-400"># 查看帮助信息</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Command Line Tool Demo -->
+            <div class="mt-16">
+                <h3 class="text-2xl font-bold text-center mb-8">
+                    <span class="text-green-400">安装后</span><span class="text-white">使用演示</span>
+                </h3>
+                
+                <div class="grid lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h4 class="text-xl font-semibold mb-4 text-green-400">完整的命令行工具</h4>
+                        <p class="text-gray-300 mb-6">
+                            安装完成后，Fal Scanner 将作为一个完整的命令行工具可用。
+                            您可以在任何命令提示符窗口中使用 <code class="text-green-400">fal</code> 命令。
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
+                                <span class="text-sm text-gray-300">系统级命令，随处可用</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
+                                <span class="text-sm text-gray-300">自动配置环境变量</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
+                                <span class="text-sm text-gray-300">完整的 Python 环境支持</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
+                                <span class="text-sm text-gray-300">专业安全扫描功能</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-800/50 rounded-xl p-6">
+                        <div class="flex items-center space-x-2 mb-4">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                            <span class="terminal-font text-sm text-gray-400 ml-4">命令提示符</span>
+                        </div>
+                        <div class="command-line">
+                            <div class="text-green-400">C:\Users\YourName&gt; fal --help</div>
+                            <div class="text-white mt-2">Fast Audit for Loopholes v9.2 （Stealth/Proxy/Evade）</div>
+                            <div class="text-white mt-2">用法: fal [-h] -u URL [-p PORTS] [--full] [-o OUTPUT] [--stealth] [--proxy URL] [--evade] [--delay DELAY]</div>
+                            <div class="text-white mt-4">选项:</div>
+                            <div class="text-cyan-400 ml-4">-h, --help            显示帮助信息</div>
+                            <div class="text-cyan-400 ml-4">-u, --url URL         目标 IP 或域名</div>
+                            <div class="text-cyan-400 ml-4">-p, --ports PORTS     待扫描端口范围，默认 80,443,8000-9000</div>
+                            <div class="text-cyan-400 ml-4">--full                启用完整扫描（目录爆破+SQL注入探测）</div>
+                            <div class="text-cyan-400 ml-4">-o, --output FILE     结果保存到 JSON 文件</div>
+                            <div class="text-cyan-400 ml-4">--stealth             SYN 半开隐形扫描（需管理员权限）</div>
+                            <div class="text-cyan-400 ml-4">--proxy URL          代理 URL</div>
+                            <div class="text-cyan-400 ml-4">--evade              启用防火墙绕过（随机 UA + 延迟）</div>
+                            <div class="text-cyan-400 ml-4">--delay DELAY        每次 HTTP 请求延迟毫秒数（需 --evade）</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Command Examples -->
+                <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="step-card rounded-xl p-4">
+                        <h4 class="text-md font-semibold mb-2 text-green-400">基础扫描</h4>
+                        <div class="command-line text-xs">
+                            <div class="text-green-400">fal -u 192.168.1.1</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-card rounded-xl p-4">
+                        <h4 class="text-md font-semibold mb-2 text-blue-400">完整扫描</h4>
+                        <div class="command-line text-xs">
+                            <div class="text-green-400">fal -u example.com --full</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-card rounded-xl p-4">
+                        <h4 class="text-md font-semibold mb-2 text-orange-400">SYN扫描</h4>
+                        <div class="command-line text-xs">
+                            <div class="text-green-400">fal -u 10.0.0.1 --stealth</div>
+                        </div>
+                    </div>
+
+                    <div class="step-card rounded-xl p-4">
+                        <h4 class="text-md font-semibold mb-2 text-purple-400">代理扫描</h4>
+                        <div class="command-line text-xs">
+                            <div class="text-green-400">fal -u target.com --proxy http://127.0.0.1:8080</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Installation Guide -->
+    <section class="py-16 bg-gray-800/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">
+                    <span class="text-green-400">详细</span><span class="text-white">安装指南</span>
+                </h2>
+                <p class="text-gray-400">完整的安装步骤和注意事项</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Installation Steps -->
+                <div class="space-y-6">
+                    <div class="step-card rounded-xl p-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white font-bold">1</div>
+                            <div>
+                                <h3 class="text-lg font-semibold mb-2 text-white">下载安装程序</h3>
+                                <p class="text-gray-300 mb-3">点击下载按钮获取 FalScanner_Setup.exe</p>
+                                <div class="bg-gray-900/50 rounded p-3 terminal-font text-sm">
+                                    <div class="text-green-400">FalScanner_Setup.exe</div>
+                                    <div class="text-gray-400">完整安装包 · 45.8MB · 包含Python</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-card rounded-xl p-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">2</div>
+                            <div>
+                                <h3 class="text-lg font-semibold mb-2 text-white">运行安装程序</h3>
+                                <p class="text-gray-300 mb-3">以管理员身份运行安装程序以获得最佳体验</p>
+                                <div class="bg-gray-900/50 rounded p-3 terminal-font text-sm">
+                                    <div class="text-yellow-400"># 右键点击，选择"以管理员身份运行"</div>
+                                    <div class="text-green-400">FalScanner_Setup.exe</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-card rounded-xl p-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold">3</div>
+                            <div>
+                                <h3 class="text-lg font-semibold mb-2 text-white">跟随安装向导</h3>
+                                <p class="text-gray-300 mb-3">按照屏幕提示完成安装过程</p>
+                                <div class="space-y-2 text-sm text-gray-400">
+                                    <div class="flex items-center">
+                                        <div class="w-2 h-2 bg-orange-400 rounded-full mr-2"></div>
+                                        <span>选择安装目录</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-2 h-2 bg-orange-400 rounded-full mr-2"></div>
+                                        <span>自动安装 Python 环境</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-2 h-2 bg-orange-400 rounded-full mr-2"></div>
+                                        <span>安装依赖包</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-2 h-2 bg-orange-400 rounded-full mr-2"></div>
+                                        <span>配置系统环境变量</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Usage -->
+                <div class="space-y-6">
+                    <div class="step-card rounded-xl p-6">
+                        <h3 class="text-xl font-semibold mb-4 text-green-400">安装后验证</h3>
+                        <p class="text-gray-300 mb-4">安装完成后，验证 Fal Scanner 是否正常工作</p>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-300 mb-2">检查安装</h4>
+                                <div class="bg-gray-900/50 rounded p-3 terminal-font text-xs">
+                                    <div class="text-green-400">fal --help</div>
+                                    <div class="text-gray-400 text-xs mt-1">显示 Fal Scanner 帮助信息</div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-300 mb-2">测试基本功能</h4>
+                                <div class="bg-gray-900/50 rounded p-3 terminal-font text-xs">
+                                    <div class="text-green-400">fal -u 127.0.0.1</div>
+                                    <div class="text-gray-400 text-xs mt-1">扫描本地主机测试功能</div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-300 mb-2">完整扫描测试</h4>
+                                <div class="bg-gray-900/50 rounded p-3 terminal-font text-xs">
+                                    <div class="text-green-400">fal -u 127.0.0.1 --full -o test.json</div>
+                                    <div class="text-gray-400 text-xs mt-1">完整扫描并保存结果</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Troubleshooting -->
+                    <div class="step-card rounded-xl p-6">
+                        <h3 class="text-xl font-semibold mb-4 text-blue-400">常见问题</h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-start">
+                                <div class="w-2 h-2 bg-green-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                                <div>
+                                    <span class="text-white">命令未找到: </span>
+                                    <span class="text-gray-400">重启命令提示符或重新启动计算机</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-2 h-2 bg-orange-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                                <div>
+                                    <span class="text-white">安装失败: </span>
+                                    <span class="text-gray-400">以管理员身份运行安装程序</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                                <div>
+                                    <span class="text-white">SYN扫描失败: </span>
+                                    <span class="text-gray-400">需要管理员权限运行命令提示符</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Requirements -->
+    <section class="py-16 bg-gray-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">
+                    <span class="text-green-400">系统</span><span class="text-white">要求</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="step-card rounded-xl p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-green-400">最低要求</h3>
+                    <div class="space-y-4 text-sm">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">操作系统:</span>
+                            <span class="text-white">Windows 7 SP1</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">架构:</span>
+                            <span class="text-white">x86 或 x64</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">内存:</span>
+                            <span class="text-white">2GB RAM</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">存储空间:</span>
+                            <span class="text-white">500MB 可用</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">网络:</span>
+                            <span class="text-white">需要下载 Python</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-card rounded-xl p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-400">推荐配置</h3>
+                    <div class="space-y-4 text-sm">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">操作系统:</span>
+                            <span class="text-white">Windows 10/11</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">架构:</span>
+                            <span class="text-white">x64</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">内存:</span>
+                            <span class="text-white">4GB RAM</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">存储空间:</span>
+                            <span class="text-white">1GB 可用</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">网络:</span>
+                            <span class="text-white">宽带连接</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 step-card rounded-xl p-6">
+                <h3 class="text-xl font-semibold mb-4 text-orange-400">安装包含内容</h3>
+                <div class="grid md:grid-cols-2 gap-4 text-sm">
+                    <div class="space-y-2">
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
+                            <span class="text-white">Python 3.9+ 运行环境</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
+                            <span class="text-white">Fal Scanner v9.2 核心程序</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
+                            <span class="text-white">所有必需依赖包</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
+                            <span class="text-white">系统环境变量配置</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
+                            <span class="text-white">命令行工具集成</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
+                            <span class="text-white">专业安全扫描功能</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-2 mb-4">
+                    <div class="w-8 h-8 bg-gradient-to-r from-green-400 to-blue-500 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">F</span>
+                    </div>
+                    <span class="text-xl font-bold glow-text">Fal Scanner</span>
+                </div>
+                <p class="text-gray-400 mb-4">Fast Audit for Loopholes v9.2 - 隐形·代理·防火墙绕过漏洞扫描工具</p>
+                <p class="text-sm text-gray-500">© 2024 Fal Scanner. 完全免费，一键安装，自动配置Python环境，仅供安全研究和授权测试使用。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // File download functionality
+        async function downloadFile(filename) {
+            try {
+                // 直接链接到 downloads 目录下的文件
+                const fileUrl = `downloads/${filename}`;
+                
+                // 检查文件是否存在
+                const response = await fetch(fileUrl, { method: 'HEAD' });
+                if (!response.ok) {
+                    throw new Error('文件未找到');
+                }
+                
+                // 创建下载链接
+                const a = document.createElement('a');
+                a.href = fileUrl;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                
+                showDownloadSuccess(filename);
+                
+            } catch (error) {
+                showDownloadError(filename, error.message);
+            }
+        }
+
+        function showDownloadSuccess(filename) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <span class="text-lg mr-2">✅</span>
+                    <span>${filename} 开始下载！</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            setTimeout(() => {
+                if (document.body.contains(notification)) {
+                    document.body.removeChild(notification);
+                }
+            }, 3000);
+        }
+
+        function showDownloadError(filename, error) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-red-600 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <span class="text-lg mr-2">❌</span>
+                    <span>下载 ${filename} 失败: ${error}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            setTimeout(() => {
+                if (document.body.contains(notification)) {
+                    document.body.removeChild(notification);
+                }
+            }, 5000);
+        }
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            anime({
+                targets: '.download-card',
+                translateY: [30, 0],
+                opacity: [0, 1],
+                duration: 600,
+                delay: 200,
+                easing: 'easeOutExpo'
+            });
+
+            anime({
+                targets: '.step-card',
+                translateX: [50, 0],
+                opacity: [0, 1],
+                duration: 800,
+                delay: anime.stagger(100),
+                easing: 'easeOutExpo'
+            });
+
+            // Animate progress steps
+            anime({
+                targets: '.progress-step',
+                translateX: [-30, 0],
+                opacity: [0, 1],
+                duration: 600,
+                delay: anime.stagger(200),
+                easing: 'easeOutExpo'
+            });
+        });
+    </script>
+</body>
+</html>

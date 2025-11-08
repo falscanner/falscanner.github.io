@@ -1,0 +1,363 @@
+[file name]: features.html
+[file content begin]
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>功能特性 - Fal Scanner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: #0a0a0f;
+        }
+        .terminal-font { font-family: 'JetBrains Mono', monospace; }
+        .glow-text {
+            text-shadow: 0 0 20px rgba(0, 212, 170, 0.5);
+        }
+        .feature-card {
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(55, 65, 81, 0.5);
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            border-color: rgba(0, 212, 170, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 212, 170, 0.1);
+            transform: translateY(-5px);
+        }
+        .command-demo {
+            background: #1a1a2e;
+            border: 1px solid #00d4aa;
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: #00d4aa;
+        }
+        .scan-animation {
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 170, 0.3), transparent);
+            animation: scan 3s ease-in-out infinite;
+        }
+        @keyframes scan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-gray-900/90 backdrop-blur-sm z-50 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-gradient-to-r from-green-400 to-blue-500 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">F</span>
+                    </div>
+                    <span class="text-xl font-bold glow-text">Fal Scanner</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-300 hover:text-green-400 transition-colors">首页</a>
+                    <a href="features.html" class="text-green-400 font-medium">功能特性</a>
+                    <a href="download.html" class="text-gray-300 hover:text-green-400 transition-colors">下载</a>
+                </div>
+                <button onclick="window.location.href='download.html'" class="bg-gradient-to-r from-green-400 to-blue-500 px-6 py-2 rounded-lg font-medium hover:shadow-lg hover:shadow-green-500/25 transition-all">
+                    免费下载
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-12 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-5xl font-bold mb-6">
+                    <span class="glow-text text-green-400">功能</span><span class="text-white">特性</span>
+                </h1>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    探索 Fal Scanner 的强大功能 - 专为专业网络安全测试设计的命令行工具
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Features -->
+    <section class="py-16 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Port Scanning -->
+            <div class="grid lg:grid-cols-2 gap-12 items-center mb-20">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6">
+                        <span class="text-green-400">端口扫描</span>
+                        <span class="text-white">引擎</span>
+                    </h2>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Fal Scanner 提供多种端口扫描技术，包括 TCP Connect 扫描、SYN 半开扫描和 UDP 扫描。
+                        智能的速率控制和超时机制确保扫描的准确性和效率。
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
+                            <span class="text-gray-300">SYN 隐形扫描（需要管理员权限）</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
+                            <span class="text-gray-300">TCP Connect 扫描（普通用户权限）</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
+                            <span class="text-gray-300">UDP 端口扫描</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
+                            <span class="text-gray-300">自定义端口范围和扫描顺序</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="command-demo">
+                    <div class="text-green-400"># SYN 扫描示例</div>
+                    <div class="text-white mt-2">fal --target 192.168.1.0/24 --mode syn</div>
+                    <div class="text-gray-400 text-sm mt-4">扫描结果:</div>
+                    <div class="text-cyan-400 mt-2">192.168.1.1:22/tcp   open  ssh</div>
+                    <div class="text-cyan-400">192.168.1.1:80/tcp   open  http</div>
+                    <div class="text-cyan-400">192.168.1.1:443/tcp  open  https</div>
+                    <div class="text-cyan-400">192.168.1.2:3389/tcp open  rdp</div>
+                    <div class="scan-animation h-1 mt-4 rounded"></div>
+                </div>
+            </div>
+
+            <!-- Service Detection -->
+            <div class="grid lg:grid-cols-2 gap-12 items-center mb-20">
+                <div class="order-2 lg:order-1">
+                    <div class="command-demo">
+                        <div class="text-green-400"># 服务版本检测</div>
+                        <div class="text-white mt-2">fal --target 192.168.1.1 --service-detect</div>
+                        <div class="text-gray-400 text-sm mt-4">检测结果:</div>
+                        <div class="text-cyan-400 mt-2">22/tcp  open  ssh     OpenSSH 8.2p1</div>
+                        <div class="text-cyan-400">80/tcp  open  http    nginx 1.18.0</div>
+                        <div class="text-cyan-400">443/tcp open  https   nginx 1.18.0</div>
+                        <div class="text-cyan-400">3306/tcp open mysql   MySQL 8.0.25</div>
+                        <div class="scan-animation h-1 mt-4 rounded"></div>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <h2 class="text-3xl font-bold mb-6">
+                        <span class="text-blue-400">服务</span>
+                        <span class="text-white">版本检测</span>
+                    </h2>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        自动识别运行在开放端口上的服务及其版本信息。通过分析服务响应特征，
+                        准确判断服务类型和版本号，为后续的漏洞分析和风险评估提供关键信息。
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-blue-400 rounded-full mr-3"></div>
+                            <span class="text-gray-300">HTTP/HTTPS 服务识别</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-blue-400 rounded-full mr-3"></div>
+                            <span class="text-gray-300">数据库服务检测</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-blue-400 rounded-full mr-3"></div>
+                            <span class="text-gray-300">远程管理服务识别</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-blue-400 rounded-full mr-3"></div>
+                            <span class="text-gray-300">自定义服务指纹</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vulnerability Scanning -->
+            <div class="grid lg:grid-cols-2 gap-12 items-center mb-20">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6">
+                        <span class="text-orange-400">漏洞</span>
+                        <span class="text-white">检测</span>
+                    </h2>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        内置漏洞检测引擎，能够识别常见的安全漏洞和配置错误。
+                        基于已知漏洞数据库和启发式分析，提供详细的风险评估和建议。
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-orange-400 rounded-full mr-3"></div>
+                            <span class="text-gray-300">Web 应用漏洞检测</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-orange-400 rounded-full mr-3"></div>
+                            <span class="text-gray-300">系统服务漏洞扫描</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-orange-400 rounded-full mr-3"></div>
+                            <span class="text-gray-300">配置错误检测</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-orange-400 rounded-full mr-3"></div>
+                            <span class="text-gray-300">CVE 漏洞匹配</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="command-demo">
+                    <div class="text-green-400"># 漏洞扫描</div>
+                    <div class="text-white mt-2">fal --target example.com --vuln-scan</div>
+                    <div class="text-gray-400 text-sm mt-4">检测结果:</div>
+                    <div class="text-yellow-400 mt-2">[MEDIUM] TLS 1.0 enabled</div>
+                    <div class="text-yellow-400">[LOW]  X-Powered-By header exposed</div>
+                    <div class="text-red-400">[HIGH]  SQL injection vulnerability detected</div>
+                    <div class="scan-animation h-1 mt-4 rounded"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced Features -->
+    <section class="py-16 bg-gray-800/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">
+                    <span class="text-green-400">高级</span>
+                    <span class="text-white">功能</span>
+                </h2>
+                <p class="text-gray-400">更多专业级功能满足复杂扫描需求</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="feature-card rounded-xl p-6">
+                    <div class="text-3xl mb-4 text-green-400">🌐</div>
+                    <h3 class="text-xl font-semibold mb-3 text-white">代理支持</h3>
+                    <p class="text-gray-300 text-sm mb-4">支持 HTTP/HTTPS/SOCKS 代理，适应复杂的网络环境</p>
+                    <div class="command-demo text-xs">
+                        <div class="text-green-400">fal --target example.com --proxy socks5://127.0.0.1:1080</div>
+                    </div>
+                </div>
+
+                <div class="feature-card rounded-xl p-6">
+                    <div class="text-3xl mb-4 text-blue-400">📊</div>
+                    <h3 class="text-xl font-semibold mb-3 text-white">多格式输出</h3>
+                    <p class="text-gray-300 text-sm mb-4">支持 JSON、XML、HTML、CSV 等多种报告格式</p>
+                    <div class="command-demo text-xs">
+                        <div class="text-green-400">fal --target 192.168.1.1 --output result.json --format json</div>
+                    </div>
+                </div>
+
+                <div class="feature-card rounded-xl p-6">
+                    <div class="text-3xl mb-4 text-orange-400">⚡</div>
+                    <h3 class="text-xl font-semibold mb-3 text-white">性能优化</h3>
+                    <p class="text-gray-300 text-sm mb-4">智能速率控制，多线程扫描，资源使用优化</p>
+                    <div class="command-demo text-xs">
+                        <div class="text-green-400">fal --target 10.0.0.0/24 --threads 50 --rate 1000</div>
+                    </div>
+                </div>
+
+                <div class="feature-card rounded-xl p-6">
+                    <div class="text-3xl mb-4 text-purple-400">🔧</div>
+                    <h3 class="text-xl font-semibold mb-3 text-white">脚本引擎</h3>
+                    <p class="text-gray-300 text-sm mb-4">支持自定义 Lua 脚本扩展扫描功能</p>
+                    <div class="command-demo text-xs">
+                        <div class="text-green-400">fal --target 192.168.1.1 --script custom-scan.lua</div>
+                    </div>
+                </div>
+
+                <div class="feature-card rounded-xl p-6">
+                    <div class="text-3xl mb-4 text-cyan-400">📁</div>
+                    <h3 class="text-xl font-semibold mb-3 text-white">批量处理</h3>
+                    <p class="text-gray-300 text-sm mb-4">从文件读取目标列表，支持 CIDR 和主机名</p>
+                    <div class="command-demo text-xs">
+                        <div class="text-green-400">fal --target-file targets.txt --output-dir results</div>
+                    </div>
+                </div>
+
+                <div class="feature-card rounded-xl p-6">
+                    <div class="text-3xl mb-4 text-yellow-400">🛡️</div>
+                    <h3 class="text-xl font-semibold mb-3 text-white">隐蔽扫描</h3>
+                    <p class="text-gray-300 text-sm mb-4">随机化扫描顺序，延迟发送，避免触发安全设备</p>
+                    <div class="command-demo text-xs">
+                        <div class="text-green-400">fal --target example.com --randomize --delay 100ms</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold mb-6">
+                <span class="text-green-400">准备好开始</span>
+                <span class="text-white">扫描了？</span>
+            </h2>
+            <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                立即下载完全免费的 Fal Scanner，体验专业级的网络安全扫描功能
+            </p>
+            <button onclick="window.location.href='download.html'" class="bg-gradient-to-r from-green-400 to-blue-500 px-8 py-4 rounded-lg font-semibold text-lg hover:shadow-lg hover:shadow-green-500/25 transition-all transform hover:scale-105">
+                免费下载 Fal Scanner
+            </button>
+            <p class="text-sm text-gray-500 mt-4">Windows 7+ | 命令行工具 | 完全免费</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-2 mb-4">
+                    <div class="w-8 h-8 bg-gradient-to-r from-green-400 to-blue-500 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">F</span>
+                    </div>
+                    <span class="text-xl font-bold glow-text">Fal Scanner</span>
+                </div>
+                <p class="text-gray-400 mb-4">专业级端口扫描器 - 为网络安全而生</p>
+                <p class="text-sm text-gray-500">© 2024 Fal Scanner. 完全免费，仅供安全研究和授权测试使用。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate feature cards on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        anime({
+                            targets: entry.target,
+                            translateY: [50, 0],
+                            opacity: [0, 1],
+                            duration: 800,
+                            easing: 'easeOutExpo'
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all feature cards
+            document.querySelectorAll('.feature-card').forEach(card => {
+                observer.observe(card);
+            });
+
+            // Animate command demos
+            anime({
+                targets: '.command-demo',
+                translateX: [-50, 0],
+                opacity: [0, 1],
+                duration: 1000,
+                delay: anime.stagger(200),
+                easing: 'easeOutExpo'
+            });
+        });
+    </script>
+</body>
+</html>
+[file content end]
